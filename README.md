@@ -64,6 +64,8 @@ make lint    # shellcheck
 make check   # both
 ```
 
+CI (`.github/workflows/test.yml`) runs `make check` on pushes to `main` and on pull requests.
+
 To add a language, create `languages/<name>.md` starting with a `## <Name>` heading and list it in this README.
 
 ## Versioning
