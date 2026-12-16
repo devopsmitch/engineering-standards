@@ -124,6 +124,7 @@ Security decisions must be deliberate, evidence-based and consistent with the ag
 - Integration tests must not modify production resources or incur external costs without explicit approval.
 - Prefer table-driven or parameterised tests where they improve coverage and readability.
 - Include relevant negative test cases, boundary conditions, failure scenarios and security requirements.
+- For a security or data-integrity rule such as tenancy, authorisation or a database constraint, temporarily break the protection locally and confirm a test fails, then restore it. Never commit the broken state.
 - Provide a documented, repeatable local command for executing the project's automated checks.
 - Keep local verification and CI checks aligned, including race detection, static analysis, linting and build verification where applicable.
 - Do not remove, disable or weaken tests simply to make an implementation pass.
@@ -134,6 +135,7 @@ Security decisions must be deliberate, evidence-based and consistent with the ag
 ## Troubleshooting
 
 - Investigate failures systematically using available evidence.
+- When a failure comes from the environment (a missing service, tool or permission) or falls outside the approved scope, stop and report what happened, the likely cause and the options. Do not start services or change files outside the agreed scope to get past it. Failures in the code under development are part of normal implementation.
 - Do not repeatedly attempt speculative fixes.
 - If an approach fails, reassess the underlying assumptions before retrying.
 - Escalate uncertainty rather than introducing increasingly complex workarounds.
