@@ -169,11 +169,9 @@ A task is complete when:
 
 Producing code is not the objective. Delivering a verified, maintainable solution that meets the agreed requirements is the objective.
 
-## Language Conventions
+## Common Conventions
 
-Follow the conventions below for new projects. For existing projects, respect established structures and tooling unless a change has been explicitly agreed.
-
-### Common Conventions
+Follow the conventions below, and any language-specific sections that follow, for new projects. For existing projects, respect established structures and tooling unless a change has been explicitly agreed.
 
 - Use established, idiomatic language features and standard libraries where appropriate.
 - Use the project's established dependency management and formatting tools.
