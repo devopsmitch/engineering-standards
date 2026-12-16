@@ -126,6 +126,7 @@ Security decisions must be deliberate, evidence-based and consistent with the ag
 - Integration tests must not modify production resources or incur external costs without explicit approval.
 - Prefer table-driven or parameterised tests where they improve coverage and readability.
 - Include relevant negative test cases, boundary conditions, failure scenarios and security requirements.
+- For a security or data-integrity rule such as tenancy, authorisation or a database constraint, temporarily break the protection locally and confirm a test fails, then restore it. Never commit the broken state.
 - Provide a documented, repeatable local command for executing the project's automated checks.
 - Keep local verification and CI checks aligned, including race detection, static analysis, linting and build verification where applicable.
 - Do not remove, disable or weaken tests simply to make an implementation pass.
@@ -136,6 +137,7 @@ Security decisions must be deliberate, evidence-based and consistent with the ag
 ## Troubleshooting
 
 - Investigate failures systematically using available evidence.
+- When a failure comes from the environment (a missing service, tool or permission) or falls outside the approved scope, stop and report what happened, the likely cause and the options. Do not start services or change files outside the agreed scope to get past it. Failures in the code under development are part of normal implementation.
 - Do not repeatedly attempt speculative fixes.
 - If an approach fails, reassess the underlying assumptions before retrying.
 - Escalate uncertainty rather than introducing increasingly complex workarounds.
@@ -256,6 +258,25 @@ Follow the conventions below, and any language-specific sections that follow, fo
 - Use RuboCop for linting and formatting where appropriate.
 - Do not introduce metaprogramming where a straightforward implementation is sufficient.
 - Use established framework functionality rather than duplicating capabilities already provided by Ruby or Rails.
+- Do not swallow errors. Rescue narrowly, and explain any deliberately ignored failure in a short comment.
+
+## Rails
+
+Use together with the Ruby conventions.
+
+- Use RESTful resources and the seven standard actions. A custom action often signals a missing resource.
+- Keep controllers thin and put domain logic in models. Extract a concern or plain Ruby object only when the logic has a second caller or cannot be tested where it sits.
+- Enforce invariants in the database as well as the model: `null: false`, foreign keys, unique indexes and check constraints.
+- Write reversible migrations, never edit a merged migration, and commit `schema.rb` (or `structure.sql`).
+- Keep SQL out of controllers and views. Put queries in scopes, and explain in a short comment why any raw SQL, `default_scope` or `unscoped` is needed.
+- Store time in UTC. Use `Time.current` and `Date.current` for application time rather than `Time.now` and `Date.today`. RuboCop's `Rails/TimeZone` cop enforces this.
+- Run background work through Active Job and make jobs idempotent.
+- Send email through Action Mailer and provide a mailer preview.
+- Use `rescue_from` for common controller error cases.
+- Use `generates_token_for` (Rails 7.1 or later) or `signed_id` with `expires_in` for public links, never raw ids.
+- Keep Brakeman and bundler-audit clean, with a reason for every ignore entry.
+- Use `html_safe` and `raw` only on content that is escaped or passed through `sanitize`, and explain why in a short comment.
+- Prefer FactoryBot factories over fixtures, as a deliberate exception to using framework defaults. Use shoulda-matchers only for simple associations and validations.
 
 ## Terraform
 
