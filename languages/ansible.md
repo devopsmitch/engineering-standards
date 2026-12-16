@@ -1,0 +1,22 @@
+## Ansible
+
+- Follow established Ansible project conventions, separating inventories, playbooks, roles and environment-specific variables.
+- Organise reusable functionality into roles with clearly defined responsibilities.
+- Use `group_vars` and `host_vars` for environment and host-specific configuration. Avoid excessive reliance on command-line extra variables.
+- Define configurable role defaults in `defaults/main.yml`. Reserve `vars/main.yml` for internal values that are not intended to be routinely overridden.
+- Use fully qualified collection names (FQCNs) when referencing modules and plugins.
+- Prefer established Ansible modules over `shell`, `command` or custom scripts where equivalent functionality exists.
+- All tasks must be idempotent wherever technically possible. Explicitly document exceptions and their justification.
+- Define appropriate `changed_when` and `failed_when` conditions when using command or shell tasks.
+- Use handlers for service restarts, reloads and other actions that should occur only when configuration changes.
+- Use descriptive task names that clearly communicate their purpose.
+- Avoid unnecessary task duplication, excessive conditional logic and deeply nested role dependencies.
+- Pin external role and collection versions in `requirements.yml` to ensure reproducible execution.
+- Use Ansible Vault or the project's established external secrets management mechanism. Protect sensitive task output using `no_log` where appropriate.
+- Use `ansible-lint`, YAML linting and playbook syntax checks as part of local and CI verification.
+- Use Molecule or an equivalent testing framework for reusable roles where practical. Include convergence, verification and idempotency testing.
+- Ensure tasks support check mode and diff mode wherever practical, without exposing sensitive information.
+- Consider rollout strategy, service availability, failure thresholds and recovery procedures when designing changes that affect multiple hosts.
+- Use controlled execution through `serial`, `max_fail_percentage` and appropriate health checks where service availability is a concern.
+- Do not execute playbooks against live infrastructure without explicit approval. Approval to develop or modify a playbook does not constitute approval to execute it.
+- Before executing an approved playbook, confirm the target inventory, host scope, environment and expected impact.
