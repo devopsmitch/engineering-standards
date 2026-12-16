@@ -74,4 +74,6 @@ Releases follow Semantic Versioning with `v`-prefixed tags. Projects should gene
 
 ## License
 
-MIT. See `LICENSE`.
+MIT — see [LICENSE](LICENSE). Dependencies are licensed separately under their
+own terms.
+
