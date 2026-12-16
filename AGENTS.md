@@ -1,4 +1,4 @@
-<!-- Generated from https://github.com/devopsmitch/engineering-standards (untagged). Do not edit; regenerate with scripts/generate.sh from that repository. -->
+<!-- Generated from https://github.com/devopsmitch/engineering-standards (v0.1.0). Do not edit; regenerate with scripts/generate.sh from that repository. -->
 
 # Engineering Guidelines
 
