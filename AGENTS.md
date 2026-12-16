@@ -262,7 +262,7 @@ Follow the conventions below, and any language-specific sections that follow, fo
 
 ## Rails
 
-Use together with the Ruby conventions.
+Use together with the Ruby conventions. Targets Rails 8.1 or later.
 
 - Use RESTful resources and the seven standard actions. A custom action often signals a missing resource.
 - Keep controllers thin and put domain logic in models. Extract a concern or plain Ruby object only when the logic has a second caller or cannot be tested where it sits.
@@ -273,7 +273,7 @@ Use together with the Ruby conventions.
 - Run background work through Active Job and make jobs idempotent.
 - Send email through Action Mailer and provide a mailer preview.
 - Use `rescue_from` for common controller error cases.
-- Use `generates_token_for` (Rails 7.1 or later) or `signed_id` with `expires_in` for public links, never raw ids.
+- Use `generates_token_for` with an expiry for public links, never raw ids.
 - Keep Brakeman and bundler-audit clean, with a reason for every ignore entry.
 - Use `html_safe` and `raw` only on content that is escaped or passed through `sanitize`, and explain why in a short comment.
 - Prefer FactoryBot factories over fixtures, as a deliberate exception to using framework defaults. Use shoulda-matchers only for simple associations and validations.
