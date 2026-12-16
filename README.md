@@ -7,7 +7,7 @@ Shared engineering standards for projects, written for both human contributors a
 | Path | Content |
 |---|---|
 | `core.md` | Rules for every project: workflow, code quality, security, comments, Git, versioning, testing, common conventions |
-| `languages/<name>.md` | Language-specific conventions: `ansible`, `go`, `node`, `python`, `ruby`, `terraform` |
+| `languages/<name>.md` | Language-specific conventions: `ansible`, `go`, `node`, `python`, `rails`, `ruby`, `terraform` |
 | `scripts/generate.sh` | Assembles `core.md` and the selected languages into one file |
 
 ## Using the standards in a project

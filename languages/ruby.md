@@ -8,3 +8,4 @@
 - Use RuboCop for linting and formatting where appropriate.
 - Do not introduce metaprogramming where a straightforward implementation is sufficient.
 - Use established framework functionality rather than duplicating capabilities already provided by Ruby or Rails.
+- Do not swallow errors. Rescue narrowly, and explain any deliberately ignored failure in a short comment.
